@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+    <title>CV Builder Chatbot</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 20px; }
+        #chatbox { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 10px; }
+        .message { margin: 10px 0; }
+        .bot { color: #333; }
+        .user { color: #007BFF; text-align: right; }
+        input { width: 100%; padding: 10px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
+        button { padding: 10px 20px; margin-top: 10px; background: #007BFF; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id='chatbox'>
+        <div id='conversation'></div>
+        <div id='input-area'>
+            <input type='text' id='userInput' placeholder='Type your answer here...'>
+            <button onclick='nextQuestion()'>Send</button>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "Hi there! I'm here to help you build a great CV. Let's start with your full name:",
+            "What is your preferred contact email?",
+            "What is your phone number?",
+            "Do you have a LinkedIn profile or personal website you'd like to include?",
+            "What kind of job are you currently looking for?",
+            "What industries or roles interest you the most?",
+            "Are you open to remote work, part-time, or full-time roles?",
+            "What are your short-term career goals?",
+            "What are your long-term career aspirations?",
+            "Let's go through your past jobs. What was your most recent job title?",
+            "Company name:",
+            "Location of the company:",
+            "Start date:",
+            "End date (or 'Present' if still employed):",
+            "Describe your key responsibilities in this role:",
+            "List any achievements or things you’re proud of in this role:",
+            "What skills did you develop in this role?",
+            "Why did you leave this position?",
+            "What is your highest level of education?",
+            "Name of the institution where you studied:",
+            "Years attended:",
+            "What qualifications or certifications did you earn?",
+            "Have you completed any recent courses or training programs?",
+            "List your top 5 skills relevant to the job you're seeking:",
+            "Do you have any technical skills (e.g., software, tools, machinery)?",
+            "What personal strengths or qualities would you like to highlight?",
+            "Do you speak any other languages?",
+            "Have you done any volunteering or community work you'd like to include?",
+            "Describe your role and contributions in that volunteering experience:",
+            "Do you have referees you'd like to list? If yes, include name, relationship, and contact details:",
+            "Would you like to include a personal statement or career summary? If yes, type it below:",
+            "Thanks for sharing all that! Your Employment Consultant, Lou Picot, will use this information to craft a professional CV tailored to your goals."
+        ];
+
+        let currentQuestion = 0;
+        const responses = [];
+
+        function nextQuestion() {
+            const input = document.getElementById("userInput").value;
+            if (input.trim() === "") return;
+
+            const convo = document.getElementById("conversation");
+            convo.innerHTML += `<div class='message user'>${input}</div>`;
+            responses.push(input);
+            document.getElementById("userInput").value = "";
+
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                convo.innerHTML += `<div class='message bot'>${questions[currentQuestion]}</div>`;
+            } else {
+                convo.innerHTML += `<div class='message bot'>All done! Thank you for your responses. Your Employment Consultant will use this to craft your CV.</div>`;
+                document.getElementById("input-area").style.display = "none";
+                console.log("Responses:", responses);
+            }
+        }
+
+        window.onload = () => {
+            document.getElementById("conversation").innerHTML = `<div class='message bot'>${questions[0]}</div>`;
+        };
+    </script>
+</body>
+</html>
